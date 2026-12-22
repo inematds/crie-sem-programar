@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Esquiva</title>
+<style>
+html,body{margin:0;background:#0c0c10;height:100%;display:flex;align-items:center;justify-content:center}
+canvas{background:#1a1a22;max-width:100%;max-height:100%;box-shadow:0 0 30px #000}
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const W=960,H=540,GROUND=450,G=2100;
+const keys={};let spaceBuf=0;
+addEventListener('keydown',e=>{
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();
+  if(e.key===' '&&!keys[' '])spaceBuf=0.15;
+  keys[e.key]=true;
+});
+addEventListener('keyup',e=>{keys[e.key]=false;});
+
+const P={x:200,y:GROUND,vx:0,vy:0,face:1,state:'idle',t:0,walk:0,air:false,stun:0,inv:0,cool:0,dir:1};
+const blocks=[];const parts=[];
+let spawnT=1.2,dodged=0,hits=0,time=0,speed=400,shake=0;
+
+function spawn(){
+  const h=38+Math.floor(Math.random()*22),w=40+Math.floor(Math.random()*14);
+  blocks.push({x:W+20,w,h,hit:false,counted:false});
+}
+function dust(x,y,n,pw){
+  for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*pw,vy:-Math.random()*pw*.5,l:.5,m:.5,r:2+Math.random()*3,c:'#8a8a99'});
+}
+function hitbox(){
+  // caixa de colisão muda com a pose: agachado e encolhido no ar fica menor
+  let w=26,h=74;
+  if(P.state==='crouch'){h=54}
+  if(P.air){h=48;w=30}
+  if(P.state==='land'){h=58}
+  return {x:P.x-w/2,y:P.y-h,w,h};
+}
+function update(dt){
+  time+=dt;
+  speed=400+Math.min(180,time*3);
+  spawnT-=dt;
+  if(spawnT<=0){spawn();spawnT=1.55;} // intervalo regular
+  spaceBuf=Math.max(0,spaceBuf-dt);
+  P.cool=Math.max(0,P.cool-dt);P.inv=Math.max(0,P.inv-dt);
+  const L=keys['ArrowLeft'],R=keys['ArrowRight'];
+  const dirIn=(R?1:0)-(L?1:0);
+
+  if(P.stun>0){
+    P.stun-=dt;P.vx*=Math.pow(0.002,dt);P.x+=P.vx*dt;P.state='stun';
+    if(P.stun<=0)P.state='idle';
+  }else if(P.state==='crouch'){
+    // antecipação: flexiona antes de saltar
+    P.t-=dt;P.vx*=Math.pow(0.0005,dt);
+    if(P.t<=0){
+      P.state='air';P.air=true;P.vy=-720;
+      P.vx=dirIn*300+(dirIn===0?0:0);P.cool=0.35;
+      dust(P.x,GROUND,6,120);
+    }
+  }else if(P.air){
+    P.vy+=G*dt;P.y+=P.vy*dt;
+    // controle aéreo fraco, mantém o impulso (inércia)
+    P.vx+=dirIn*500*dt;P.vx=Math.max(-340,Math.min(340,P.vx));
+    P.x+=P.vx*dt;
+    if(P.y>=GROUND){
+      P.y=GROUND;P.air=false;P.state='land';P.t=0.14;P.vx*=0.35;
+      dust(P.x,GROUND,10,220);shake=3;
+    }
+  }else if(P.state==='land'){
+    P.t-=dt;P.x+=P.vx*dt;P.vx*=Math.pow(0.01,dt);
+    if(P.t<=0)P.state='idle';
+  }else{
+    // andar com aceleração e atrito
+    const target=dirIn*250;
+    P.vx+=(target-P.vx)*Math.min(1,dt*(dirIn?12:14));
+    P.x+=P.vx*dt;
+    if(dirIn)P.face=dirIn;
+    P.walk+=Math.abs(P.vx)*dt*0.045;
+    P.state=Math.abs(P.vx)>20?'walk':'idle';
+    if(spaceBuf>0&&P.cool<=0){
+      P.state='crouch';P.t=0.08;spaceBuf=0;
+      if(dirIn)P.face=dirIn;
+    }
+  }
+  if(P.air&&P.vx>10)P.face=1;else if(P.air&&P.vx<-10)P.face=-1;
+  P.x=Math.max(40,Math.min(W-40,P.x));
+
+  // blocos
+  const hb=hitbox();
+  for(let i=blocks.length-1;i>=0;i--){
+    const b=blocks[i];b.x-=speed*dt;
+    const bx=b.x,by=GROUND-b.h;
+    if(!b.hit&&P.inv<=0&&hb.x<bx+b.w&&hb.x+hb.w>bx&&hb.y<GROUND&&hb.y+hb.h>by){
+      b.hit=true;hits++;P.stun=0.5;P.inv=1.0;P.vx=-260;P.state='stun';
+      if(P.air){P.vy=Math.max(P.vy,200)}
+      shake=10;
+      for(let k=0;k<14;k++)parts.push({x:bx+b.w/2,y:by+b.h/2,vx:(Math.random()-.8)*400,vy:(Math.random()-.9)*400,l:.7,m:.7,r:3+Math.random()*4,c:'#e11d2e'});
+      blocks.splice(i,1);continue;
+    }
+    if(!b.counted&&b.x+b.w<hb.x){b.counted=true;if(!b.hit)dodged++;}
+    if(b.x+b.w<-20)blocks.splice(i,1);
+  }
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];p.l-=dt;if(p.l<=0){parts.splice(i,1);continue;}
+    p.vy+=1200*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(p.y>GROUND){p.y=GROUND;p.vy*=-.3;}
+  }
+  shake*=Math.pow(0.001,dt);
+}
+
+function line(x1,y1,x2,y2,w,c){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function limb(x,y,a1,l1,a2,l2,w,c){
+  const kx=x+Math.sin(a1)*l1,ky=y+Math.cos(a1)*l1;
+  const fx=kx+Math.sin(a2)*l2,fy=ky+Math.cos(a2)*l2;
+  ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(kx,ky);ctx.lineTo(fx,fy);ctx.stroke();
+}
+function drawPlayer(){
+  const f=P.face;
+  // sombra
+  const hgt=Math.max(0,GROUND-P.y);
+  ctx.fillStyle='rgba(0,0,0,'+(0.35-Math.min(.25,hgt/500))+')';
+  ctx.beginPath();ctx.ellipse(P.x,GROUND+4,26-hgt*0.06,6,0,0,7);ctx.fill();
+  if(P.inv>0&&Math.floor(P.inv*20)%2===0)ctx.globalAlpha=0.4;
+  ctx.save();
+  ctx.translate(P.x,P.y);ctx.scale(f,1);
+  const C='#2f7bff',D='#1b4fb8';
+  let hipY=-34,lean=0,lA,lB,rA,rB,laA,raA,sq=0;
+  const w=P.walk;
+  if(P.state==='idle'){
+    const br=Math.sin(time*2.5)*1.2;hipY=-34+br*0.4;lean=0.02;
+    lA=0.1;lB=0.05;rA=-0.1;rB=-0.05;laA=0.25;raA=-0.25;
+  }else if(P.state==='walk'){
+    const s=Math.sin(w),c=Math.cos(w);hipY=-34+Math.abs(c)*2;lean=0.12;
+    lA=s*0.7;lB=lA-Math.max(0,-c)*0.9;rA=-s*0.7;rB=rA-Math.max(0,c)*0.9;
+    laA=-s*0.7;raA=s*0.7;
+  }else if(P.state==='crouch'){
+    hipY=-22;lean=0.45;lA=1.0;lB=-0.9;rA=0.8;rB=-1.0;laA=-0.6;raA=-0.9;
+  }else if(P.state==='air'){
+    // grupado no ar: rola levemente para a frente e depois abre para cair
+    const up=P.vy<0;
+    hipY=up?-26:-30;lean=up?0.5:0.2;
+    lA=up?1.3:0.5;lB=up?-1.5:-0.5;rA=up?1.1:0.2;rB=up?-1.6:-0.3;
+    laA=up?0.7:2.4;raA=up?0.9:-2.2;
+  }else if(P.state==='land'){
+    hipY=-20;lean=0.5;lA=1.1;lB=-1.1;rA=0.9;rB=-1.1;laA=0.5;raA=-0.3;
+  }else{ // stun
+    hipY=-30;lean=-0.35;lA=0.4;lB=0.1;rA=-0.5;rB=0.1;laA=-2.4;raA=2.2;
+  }
+  const hx=0,hy=hipY;
+  // pernas (a de trás é mais escura)
+  limb(hx,hy,rA,17,rB,17,9,D);
+  limb(hx,hy,lA,17,lB,17,9,C);
+  // tronco inclinado
+  const tl=30;
+  const sx=hx+Math.sin(lean)*tl,sy=hy-Math.cos(lean)*tl;
+  line(hx,hy,sx,sy,15,C);
+  // braços
+  limb(sx,sy+2,raA,13,raA*0.6+0.5,12,7,D);
+  limb(sx,sy+2,laA,13,laA*0.6+0.5,12,7,C);
+  // cabeça
+  const headX=sx+Math.sin(lean)*10,headY=sy-Math.cos(lean)*10;
+  ctx.fillStyle=C;ctx.beginPath();ctx.arc(headX,headY,11,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(headX+5,headY-2,3.2,0,7);ctx.fill();
+  ctx.fillStyle='#0c0c10';ctx.beginPath();ctx.arc(headX+6,headY-2,1.5,0,7);ctx.fill();
+  ctx.restore();ctx.globalAlpha=1;
+}
+function draw(){
+  ctx.save();
+  if(shake>0.3)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  // fundo
+  const g=ctx.createLinearGradient(0,0,0,GROUND);g.addColorStop(0,'#14141c');g.addColorStop(1,'#23232f');
+  ctx.fillStyle=g;ctx.fillRect(-20,-20,W+40,GROUND+20);
+  // paredes ao fundo em paralaxe
+  ctx.fillStyle='#1b1b26';
+  for(let i=0;i<8;i++){
+    const x=((i*170-time*30)%1360+1360)%1360-200;
+    ctx.fillRect(x,GROUND-170-(i%3)*30,90,170+(i%3)*30);
+  }
+  // chão
+  ctx.fillStyle='#2b2b38';ctx.fillRect(-20,GROUND,W+40,H-GROUND+20);
+  ctx.fillStyle='#FACC15';ctx.fillRect(-20,GROUND,W+40,3);
+  ctx.fillStyle='#3a3a4a';
+  for(let i=0;i<20;i++){const x=((i*80-time*speed)%1600+1600)%1600-80;ctx.fillRect(x,GROUND+30,40,3);}
+  // blocos
+  for(const b of blocks){
+    const by=GROUND-b.h;
+    ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(b.x+b.w/2,GROUND+3,b.w/2+4,5,0,0,7);ctx.fill();
+    ctx.fillStyle='#e11d2e';ctx.fillRect(b.x,by,b.w,b.h);
+    ctx.fillStyle='#ff5a66';ctx.fillRect(b.x,by,b.w,5);
+    ctx.fillStyle='#9d1020';ctx.fillRect(b.x+b.w-6,by,6,b.h);
+  }
+  drawPlayer();
+  for(const p of parts){ctx.globalAlpha=Math.max(0,p.l/p.m);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+  ctx.restore();
+  // placar
+  ctx.fillStyle='rgba(12,12,16,.75)';ctx.fillRect(14,14,250,76);
+  ctx.fillStyle='#FACC15';ctx.font='bold 20px sans-serif';
+  ctx.fillText('Esquivados: '+dodged,28,44);
+  ctx.fillStyle='#ff6b76';ctx.fillText('Batidas: '+hits,28,76);
+  // barra de recuperação
+  ctx.fillStyle='rgba(12,12,16,.75)';ctx.fillRect(W-214,14,200,34);
+  ctx.fillStyle='#fff';ctx.font='13px sans-serif';ctx.fillText('Esquiva',W-206,35);
+  ctx.fillStyle='#333';ctx.fillRect(W-146,24,120,14);
+  ctx.fillStyle=P.cool>0?'#777':'#FACC15';ctx.fillRect(W-146,24,120*(1-P.cool/0.35),14);
+  ctx.fillStyle='#aab';ctx.font='14px sans-serif';
+  ctx.fillText('← → andar   ESPAÇO esquivar (segure a seta para pular na direção)',W/2-250,H-14);
+}
+let last=performance.now();
+function loop(t){
+  const dt=Math.min(0.033,(t-last)/1000);last=t;
+  update(dt);draw();requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

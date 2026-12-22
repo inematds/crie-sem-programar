@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crea sin programar — lo que hizo bien el streamer que no sabía qué era Git</title>
+<meta name="description" content="Un streamer que nunca había programado creó un juego con IA en vivo. Ingenieros de IA se detuvieron a verlo. Hoy puedes seguir sus 4 pasos sin gastar tanto como él. Kit gratis.">
+<meta property="og:title" content="No sabía qué era Git y creó un juego con IA">
+<meta property="og:description" content="Cuatro pasos para que también puedas crear con IA. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/crie-sem-programar/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/crie-sem-programar/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/crie-sem-programar/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/crie-sem-programar/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.fontes4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.fontes4 .fnt{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.fontes4 a,.jl-txt a{color:var(--link);word-break:break-word}
+.questao .q-img{margin-top:20px;aspect-ratio:2/1}
+.tag.ia{border-color:var(--sky)}
+.scan .nota{margin-top:12px;font:600 .85rem Inter,sans-serif;color:var(--txt)}
+.scan .veredito{margin-top:14px;font:800 1rem Sora,sans-serif;color:var(--amb-t)}
+.scan .ok{color:var(--ok)}.scan .no{color:var(--bad)}
+.scan .fala{margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:14px 14px 14px 4px;font-size:.9rem;background:var(--card)}
+.scan .fala.bom{border-color:var(--ok)}
+/* 1 mostrar */
+.cn-mostra .seta{font:700 .85rem Sora,sans-serif;margin:4px 0 14px 12px}
+.cn-mostra .rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:8px}
+.cn-mostra .pista{height:44px;border-bottom:2px solid var(--dash);position:relative;margin-top:10px}
+.cn-mostra .pista i{position:absolute;bottom:0;left:4%;width:30px;height:30px;border-radius:9px;background:var(--sky)}
+.cn-mostra .pista.on i{left:78%;transform:rotate(360deg);transition:left .6s ease-out,transform .6s ease-out}
+/* 2 trilhos */
+.cn-trilho .tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0 4px;border-top:1px solid var(--line)}
+.cn-trilho .tr em{grid-column:1/-1;font:600 .8rem Inter,sans-serif;color:var(--mut)}
+.cn-trilho .pts{display:flex;gap:6px}.cn-trilho .pts i{width:26px;height:10px;border-radius:5px;background:var(--line)}
+.cn-trilho .pts i.s{background:var(--fill)}
+.cn-trilho .res{font:700 .9rem Sora,sans-serif;margin:4px 0 14px}
+/* 3 palavras */
+.cn-pal .palco{height:74px;border-bottom:2px solid var(--dash);position:relative;margin:6px 0 14px}
+.cn-pal .palco i{position:absolute;left:8%;bottom:0;width:26px;height:26px;border-radius:8px;background:var(--sky)}
+.cn-pal .palco span{position:absolute;right:0;top:6px;font:700 .85rem Sora,sans-serif}
+.cn-pal .p-pulo.on i{animation:csppulo .7s ease-out 2}
+.cn-pal .p-rola.on i{left:45%;transform:rotate(360deg);transition:left .5s ease-out,transform .5s ease-out}
+@keyframes csppulo{0%,100%{bottom:0}50%{bottom:42px}}
+/* 4 relógio */
+.cn-rel .tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.cn-rel .tl b{font:700 .72rem Sora,sans-serif;text-align:center;padding:16px 0;border:1px solid currentColor;border-radius:10px}
+.cn-rel .am{color:var(--amb-t)}
+@media(max-width:700px){.fontes4{grid-template-columns:1fr}.questao .q-img{aspect-ratio:3/2}.cn-rel .tl b{font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){.scan i{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎮 Crea sin programar</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#base">De dónde viene</a><a href="#jeitos">Los 4 pasos</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Crea sin programar</span> <span class="esp">Cuatro movimientos para hacer realidad tu idea con IA</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">No sabía qué era Git.</span> <span class="l">Creó un juego con IA.</span> <span class="l"><em>Mira cómo crear el tuyo.</em></span></span>
+</h1>
+<p class="lead">El streamer xQc nunca escribió una línea de código. En diciembre de 2026 creó juegos con IA en vivo, y varios ingenieros de empresas de IA se sumaron para ayudar. No necesitas su dinero. Basta con mostrar lo que quieres, elegir un entorno donde puedas equivocarte sin causar daños, usar las palabras adecuadas y probar cuanto antes. Este kit gratuito te guía en cada paso.</p>
+</div>
+<figure class="f2"><img alt="Banner de Crea sin programar: cuatro movimientos para que también puedas crear con IA" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver los 4 movimientos</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y abierto. No necesitas saber programar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sirve para crear un juego, una página, una hoja de cálculo o una aplicación pequeña.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El kit superó 30 de 30 pruebas el 22 de diciembre de 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Una cámara web graba un muñeco de madera dando una voltereta. En el monitor, un caballero azul hace el mismo movimiento" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Tienes una idea para un juego, una página o una aplicación y quieres verla funcionar, aunque no sepas programar.</strong> Este kit gratuito reúne los cuatro pasos que funcionaron en la transmisión en vivo:</p>
+<ul class="tres-j">
+<li>mostrar lo que quieres con tu voz, una captura de pantalla o un video corto;</li>
+<li>elegir un entorno con piezas listas para usar que te ayude a evitar errores;</li>
+<li>usar los términos que usaría un profesional;</li>
+<li>probar cada pocos minutos y descartar lo que dejó de funcionar.</li>
+</ul>
+<p class="mut">Necesitas una computadora y una IA que pueda modificar archivos, como Claude Code o Codex. El kit funciona en tu computadora y no se conecta a ninguna IA por su cuenta.</p>
+<h2 style="margin-top:44px">¿Qué es Git?</h2>
+<p class="sub">Git es el programa que guarda las versiones de un proyecto para que puedas volver a una versión anterior. Es lo primero que aprende un programador. Quien hacía la transmisión no sabía qué era Git cuando salió el tema en el chat. Aun así, el juego avanzó. La IA se encargó de Git y él se ocupó de decir si el resultado estaba bien.</p>
+<p class="analogia"><b>Como en el día a día:</b> si remodelas tu casa, no necesitas colocar los ladrillos. Necesitas saber qué quieres, revisar la obra todos los días y decir "esa pared quedó chueca" antes de pintar.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Un hombre de pelo rizado sonríe junto a una computadora portátil que muestra un juego en la pantalla" class="quem-img" height="507" loading="lazy" src="../assets/quem-ideia.jpg" width="760"/>
+<h3>Tienes una idea y nunca has programado</h3>
+<p>Sabes cuándo un juego es divertido o un sitio web es malo. Solo te falta saber por dónde empezar a crear el tuyo.</p>
+<p class="usa">Usa: el espacio guiado y la instrucción lista para copiar</p></article>
+<article class="pub"><img alt="Una mujer con saco beige sostiene una tableta en el mostrador de la tienda" class="quem-img" height="507" loading="lazy" src="../assets/quem-negocio.jpg" width="760"/>
+<h3>Quieres resolver algo en tu negocio</h3>
+<p>Una página, un control de inventario, un formulario. Ya se lo pediste a la IA y te dio algo "más o menos", pero no supiste decir qué faltaba.</p>
+<p class="usa">Usa: las palabras del oficio</p></article>
+<article class="pub"><img alt="Un hombre con lentes en su oficina en casa, con dos monitores al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-fabrica.jpg" width="760"/>
+<h3>Configuras mucho y entregas poco</h3>
+<p>Pasas semanas conectando agentes, reglas y herramientas. Todavía no tienes nada que alguien pueda abrir y usar.</p>
+<p class="usa">Usa: la prueba de las 4 esquinas y el cronómetro de la prueba</p></article>
+</div>
+</div></section>
+
+<section id="base"><div class="wrap">
+<p class="kicker">De dónde sale</p>
+<h2>Qué pasó en la transmisión y qué se verificó</h2>
+<p class="sub">Circularon muchas exageraciones sobre este caso. Aquí solo incluimos lo que pudimos verificar en fuentes públicas, consultadas el 22 de diciembre de 2026. El kit es independiente del streamer y de las empresas mencionadas.</p>
+<div class="fontes4">
+<div class="bloco"><p class="fnt">Net Influencer · diciembre de 2026</p><h3>La audiencia se más que triplicó</h3><p>La transmisión del 13 de diciembre llegó a 81.540 espectadores al mismo tiempo. A principios de mes, los picos estaban entre 23 y 25 mil.</p><p><a href="https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/" target="_blank" rel="noopener">netinfluencer.com</a></p></div>
+<div class="bloco"><p class="fnt">TechOrCoffee · 16 de diciembre de 2026</p><h3>Una rodada grabada en cámara</h3><p>Se grabó con su cámara web mientras rodaba por el suelo. Minutos después, el caballero del juego ya hacía ese movimiento gracias a la IA.</p><p><a href="https://techorcoffee.com/blog/xqc-built-games-with-ai-agents-live-no-code-needed" target="_blank" rel="noopener">techorcoffee.com</a></p></div>
+<div class="bloco"><p class="fnt">Lauren Tan, ingeniera · 11 de diciembre de 2026</p><h3>"Generational prompter"</h3><p>Algo así como "uno de los mejores de su generación dando instrucciones a la IA". Dos días después se sumó a la transmisión con Thariq, de OpenAI, para dar consejos.</p><p><a href="https://x.com/poteto/status/2131297203998036158" target="_blank" rel="noopener">x.com/poteto</a></p></div>
+<div class="bloco"><p class="fnt">Gizmodo · 14 de diciembre de 2026</p><h3>La crítica</h3><p>Gritarle a la IA da risa. ¿Mejora el juego? El artículo dice que el resultado "técnicamente funciona" y critica el tono autoritario.</p><p><a href="https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426" target="_blank" rel="noopener">gizmodo.com</a></p></div>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Los seis temas de la guía Crea sin programar, en tarjetas" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>De la idea a la primera versión que puedes abrir en 5 pasos</h2>
+<p class="sub">Decides y pruebas. La IA construye. El kit solo te ayuda a decidir mejor.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Descubre en qué situación estás</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Responde 8 preguntas de sí o no sobre dónde creas y qué tan rápido haces pruebas.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Te dice en qué situación estás (creando, ensayando, en mar abierto o montando la fábrica) y cuál es el siguiente paso.</p></div>
+<p class="porque"><span>Por qué</span> Si empiezas por cambiar lo que no hace falta, pierdes semanas.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Elige dónde construir</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Describe tu idea en una frase, como "control de inventario de la tienda".</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Te muestra qué plataformas sirven, qué pasos seguir en cada una, cómo hacer pruebas y hasta dónde puedes llegar.</p></div>
+<p class="porque"><span>Por qué</span> La misma instrucción puede funcionar en una plataforma y causar problemas en otra.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Escribe la instrucción con las palabras adecuadas</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Explícate con tus palabras. Si te cuesta describir algo, agrega una captura de pantalla o un video de hasta 10 segundos.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Cambia "quiero que se vea real" por los términos que usaría un profesional y agrega cifras concretas.</p></div>
+<p class="porque"><span>Por qué</span> Si la instrucción es vaga, la IA adivina.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>La IA crea la versión más pequeña que puedes abrir</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Construye una sola parte y te dice cómo probarla en menos de un minuto.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Abre la versión y úsala. No basta con que la IA diga que está lista.</p></div>
+<p class="porque"><span>Por qué</span> Si detectas un error en 5 minutos, solo pierdes 5 minutos.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Guarda, arregla o descarta</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Registra cómo salió cada prueba (salió bien, salió mal o dejó de funcionar), muestra cuánto tiempo pasó entre pruebas y te avisa si llevas más de 10 minutos sin probar.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>¿Dejó de funcionar dos veces seguidas? Vuelve a la última versión que funcionaba.</p></div>
+<p class="porque"><span>Por qué</span> Si insistes con una versión que falla, puedes perder toda la tarde.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 4 movimientos</p>
+<h2>Qué funcionó y cómo hacerlo sin ser streamer</h2>
+<p class="sub">Cada animación muestra un movimiento. Creamos el esquema de las esquinas y los rieles para enseñar.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan cn-mostra" data-cena="5"><div class="ctl"><span>Del video al movimiento</span><button data-btn="" type="button">Pausar</button></div>
+<div class="fala" data-at="1">"la esquiva se ve rara, no sé, hazla bien"</div>
+<div class="seta no" data-at="2">la IA adivina</div>
+<div class="fala bom" data-at="3"><i class="rec"></i>video corto: "esta es la rodada, empieza rápido y se detiene al final"</div>
+<div class="seta ok" data-at="4">la IA copia lo que vio</div>
+<div class="pista" data-at="5"><i></i></div>
+</div>
+<div class="jl-txt">
+<p class="num">Movimiento 1</p>
+<h3>Muestra lo que quieres</h3>
+<p class="bom">Si te faltan palabras, basta con un video corto.</p>
+<p>En la transmisión en vivo, quienes trabajan en esto aconsejaron grabarte mientras juegas y señalar qué te gusta y qué no. El streamer fue más allá y se grabó haciendo la rodada. Puedes dictar la instrucción, mandar una captura con el problema marcado con un círculo o grabar la pantalla por 10 segundos.</p>
+<p class="analogia">Como en el día a día: en la peluquería, una foto funciona mejor que decir "córtame solo un poquito".</p>
+<ul class="chips"><li>voz</li><li>captura marcada</li><li>video de hasta 10 s</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-trilho" data-cena="5"><div class="ctl"><span>La misma persona, la misma semana</span><button data-btn="" type="button">Pausar</button></div>
+<div class="tr" data-at="1"><b>Roblox Studio</b><span class="pts"><i class="s"></i><i class="s"></i><i class="s"></i><i></i></span><em>3 de 4 rieles</em></div>
+<p class="res ok" data-at="2">el juego funcionó en sus pruebas</p>
+<div class="tr" data-at="3"><b>Unreal Engine 5</b><span class="pts"><i class="s"></i><i></i><i></i><i></i></span><em>1 de 4 rieles</em></div>
+<p class="res no" data-at="4">el juego de snowboard se borró en vivo</p>
+<p class="nota" data-at="5">Rieles: piezas listas · sin instalar · avisa si hay errores · permite volver atrás</p>
+</div>
+<div class="jl-txt">
+<p class="num">Movimiento 2</p>
+<h3>Elige un lugar con rieles</h3>
+<p class="bom">Dónde lo haces pesa más que cómo das la instrucción.</p>
+<p>Roblox Studio ya trae el personaje, la física y la opción de jugar en grupo. Unreal Engine 5 está pensado para estudios y requiere mucha más configuración. El juego de snowboard se volvió un lío. El kit cuenta cuántos rieles tienen seis lugares, desde un archivo de una sola página hasta una hoja de cálculo.</p>
+<p class="analogia">Como en el día a día: aprendes a nadar en una piscina donde puedes agarrarte del borde.</p>
+<ul class="chips"><li>6 lugares</li><li>4 rieles</li><li>el límite de cada uno</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-pal" data-cena="6"><div class="ctl"><span>El mismo juego, dos instrucciones</span><button data-btn="" type="button">Pausar</button></div>
+<div class="fala" data-at="1">"la esquiva tiene que quedar bien, como en la vida real"</div>
+<div class="palco p-pulo" data-at="2"><i></i><span>la IA hizo un salto</span></div>
+<div class="fala bom" data-at="3">"rodada de 170 px en 320 ms, con invencibilidad a la mitad y 120 ms de recuperación"</div>
+<div class="palco p-rola" data-at="4"><i></i><span>la IA hizo la rodada</span></div>
+<p class="nota" data-at="6">Probamos cada instrucción una vez, el 22 de diciembre de 2026.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Movimiento 3</p>
+<h3>Usa las palabras del oficio</h3>
+<p class="bom">Una instrucción vaga deja que la IA adivine.</p>
+<p>En la transmisión en vivo también aconsejaron aprender las palabras que usan quienes crean juegos. Lo probamos. Con "como en la vida real", la IA interpretó la esquiva como un salto. Cuando le dimos el nombre del movimiento y los tiempos, hizo la rodada que le pedimos. Juega las dos versiones: <a href="https://inematds.github.io/crie-sem-programar/exemplos/esquiva/vago.html" target="_blank" rel="noopener">instrucción vaga</a> y <a href="https://inematds.github.io/crie-sem-programar/exemplos/esquiva/com-palavras.html" target="_blank" rel="noopener">con las palabras del oficio</a>.</p>
+<p class="analogia">Como en el día a día: decir "me duele aquí" ayuda. Decir "me duele la parte de afuera del pie cuando lo apoyo" ayuda mucho más.</p>
+<ul class="chips"><li>juego, imagen, sitio y app</li><li>obtienes una instrucción lista para usar</li><li>¿No sabes el término? La IA te enseña 10</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan cn-rel" data-cena="7"><div class="ctl"><span>El reloj de las pruebas</span><button data-btn="" type="button">Pausar</button></div>
+<div class="tl"><b class="ok" data-at="1">bien</b><b class="am" data-at="2">mal</b><b class="ok" data-at="3">bien</b><b class="no" data-at="4">falló</b><b class="no" data-at="5">falló</b></div>
+<p class="veredito" data-at="6">Si falló 2 veces seguidas, descarta el cambio y vuelve a la prueba 3.</p>
+<p class="nota" data-at="7">¿Más de 10 min sin probar? El kit te avisa.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Movimiento 4</p>
+<h3>Prueba enseguida y suelta lo que falla</h3>
+<p class="bom">Abre lo que estás creando y úsalo cada pocos minutos.</p>
+<p>El streamer entraba al juego en cuanto la IA terminaba una parte. Si quedaba aburrida o fallaba, pedía que la hiciera de nuevo. Puedes hacer lo mismo con un reloj. El kit registra cada prueba y te dice cuándo guardar, corregir o volver atrás.</p>
+<p class="analogia">Como en el día a día: prueba la salsa mientras cocinas para poder ajustarla antes de servir.</p>
+<ul class="chips"><li>bien, mal o falló</li><li>un cambio a la vez</li><li>vuelve a la última versión que funcionó bien</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Mostrar</th><th>Lugar con rieles</th><th>Palabras del oficio</th><th>Probar enseguida</th></tr></thead>
+<tbody>
+<tr><th>Resuelve</th><td>"no sé cómo explicarlo"</td><td>"todo falla"</td><td>"quedó más o menos"</td><td>"perdí la tarde"</td></tr>
+<tr><th>Qué haces</th><td>graba, habla o marca una captura</td><td>elige antes de dar la instrucción</td><td>usa el término preciso y agrega un número</td><td>abre, usa y anota</td></tr>
+<tr><th>Úsalo cuando</th><td>te falten palabras</td><td>vayas a empezar</td><td>el resultado sea distinto de lo que querías</td><td>siempre</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres dudas antes de empezar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Voy a gastar lo mismo que él?</h3>
+<p class="sub">No, si no repites lo que hizo en esa parte. Durante la transmisión en vivo del 11 al 12 de diciembre, el medidor en pantalla marcaba unos 8,2 mil dólares solo en Claude. Esa cifra viene del medidor y no se confirmó que se haya pagado.</p>
+<figure class="q-img"><img alt="Taxímetro que avanza rápido junto a una fila enorme de cubos luminosos idénticos" height="507" loading="lazy" src="../assets/q-gasto.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que él tenía y a ti te falta</h3>
+<p>Según Gizmodo, al parecer OpenAI le dio un límite de uso mucho más alto. Un directivo de la empresa también le envió el ajuste que permite usar hasta 128 agentes al mismo tiempo. Un agente es una IA que trabaja en una tarea. El artículo recoge su advertencia: no lo intentes en casa, porque agota tu límite de uso.</p>
+</div>
+<div class="bloco">
+<h3>Qué hacer con un plan común</h3>
+<p>Usa uno o dos agentes y da una instrucción a la vez. El kit hace el cálculo con tus cifras: con 128 agentes, cada ronda cuesta 128 veces lo que cuesta con uno.</p>
+<p class="medido">Sumar agentes no aclara una instrucción confusa.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> llamar a 128 pintores no sirve de nada si todavía no has elegido el color.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Se puede hacer un juego completo así?</h3>
+<p class="sub">Puedes llegar a una versión que funcione. Terminarla y publicarla es otra etapa. Ni el streamer había llegado hasta ahí.</p>
+<figure class="q-img"><img alt="Dos carritos: uno llega al final por los rieles y el otro se volcó entre las piedras" height="507" loading="lazy" src="../assets/q-trilhos.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que funcionó</h3>
+<p>El juego de Roblox, llamado Rot Run, funcionó en sus pruebas. Hasta el 16 de diciembre de 2026 no había un enlace público ni una fecha de lanzamiento.</p>
+</div>
+<div class="bloco">
+<h3>Lo que descartó</h3>
+<p>El juego de snowboard en Unreal Engine 5. Mandó parar todo y dijo que el proyecto era "básicamente un virus".</p>
+<p class="mut">Descartar algo es parte del proceso. El error sería insistir.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la maqueta te ayuda a ver si la casa va a quedar bien. Para vivir en ella, todavía hay que construirla.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Entonces ya no hacen falta los programadores?</h3>
+<p class="sub">Sí hacen falta. En la transmisión en vivo, los ingenieros ayudaron al streamer a seguir adelante cuando se trabó. Él sabía lo que le gustaba después de años de jugar. Ellos aportaron las palabras adecuadas y el método.</p>
+<figure class="q-img"><img alt="Una mano encaja la punta de un cohete armado con piezas prefabricadas" height="507" loading="lazy" src="../assets/q-monta.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que ya sabes</h3>
+<p>Conoces a tu cliente, tu juego favorito y tu hoja de cálculo. En segundos sabes si el resultado quedó bien. La IA no puede saberlo.</p>
+</div>
+<div class="bloco">
+<h3>Cuándo pedir ayuda</h3>
+<p>Si el proyecto maneja dinero, contraseñas o datos de clientes, o si lo va a usar mucha gente al mismo tiempo, pide a un especialista que lo revise antes de abrirlo al público.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> eliges el plano de la casa. El electricista firma la instalación eléctrica.</p>
+</div>
+</div></section>
+
+<!-- SEM-IA: o kit roda só com Python no computador da pessoa e não chama nenhum modelo nem API; quem usa IA é a pessoa, no programa dela -->
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Lo que necesitas y lo que el kit no promete</h2>
+<p class="sub"><strong>¿Solo quieres entender cómo funciona?</strong> Con esta guía basta. Si quieres crear un juego, sigue leyendo.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una IA que pueda editar archivos.</strong><span>Usa Claude Code o Codex con el plan que ya tienes. Te piden permiso antes de cambiar algo.</span></div></li>
+<li><div><strong>Una computadora con Python 3.10 o una versión posterior.</strong><span>Es el lenguaje de programación del kit. Si te falta Python, la IA lo instala con tu permiso. El kit se probó en Linux el 22 de diciembre de 2026.</span></div></li>
+<li><div><strong>Una idea sencilla.</strong><span>Algo que puedas explicar en una frase y que te permita saber cuándo quedó bien.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Un juego listo para vender.</strong><span>Te ayuda a crear una primera versión que puedes abrir y jugar.</span></div></li>
+<li><div><strong>Entender todas las palabras.</strong><span>La lista tiene 17 términos. Si el kit no entiende tu frase, te avisa y te da una instrucción para que la IA te explique.</span></div></li>
+<li><div><strong>Demostrar que una instrucción siempre es mejor.</strong><span>La prueba de esquiva se hizo una vez con cada instrucción. El resultado sirve como ejemplo, sin validez estadística.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta vacía.</p></li>
+<li><p>Pega la instrucción y cuenta tu idea en una frase.</p></li>
+<li><p>Prueba lo que haga la IA. Responde «bien», «mal» o «falló» y repite.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Basta con que lo copies.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/crie-sem-programar (el README y la carpeta kit). No sé programar y quiero crear algo contigo. Usa palabras sencillas. Espera a que te diga que sí antes de instalar o cambiar algo. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Luego sigue este orden: 1) hazme las 8 preguntas de la cuadrícula, una por una, y dime en qué esquina quedo; 2) pídeme que cuente mi idea en una frase y usa el comando lugar para mostrarme dónde construir y qué límites hay; 3) pregúntame cómo quiero que quede, acepta una captura de pantalla o un video corto y usa el comando palabras para preparar la instrucción con los términos del oficio. Explícame cada uno; 4) inicia un ciclo y construye solo la versión más pequeña que pueda abrir. Dime cómo probarla en menos de un minuto; 5) espera a que responda «bien», «mal» o «falló», registra mi respuesta en el ciclo y sigue la recomendación del ciclo. Haz un cambio a la vez. Usa un solo agente. Si falla dos veces seguidas, vuelve a la última versión que funcionaba.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres verlo, sin instalar nada?</h3><p class="mut">Juega en tu navegador las dos versiones del mismo juego. Una se hizo con <a href="https://inematds.github.io/crie-sem-programar/exemplos/esquiva/vago.html" target="_blank" rel="noopener">la instrucción vaga</a> y la otra con <a href="https://inematds.github.io/crie-sem-programar/exemplos/esquiva/com-palavras.html" target="_blank" rel="noopener">la instrucción con términos del oficio</a>. Necesitas un teclado. Usa las flechas para moverte y la barra espaciadora para esquivar.</p></div>
+<div class="bloco"><h3>¿Dónde lo descargas?</h3><p class="mut">El kit se descarga como una carpeta de archivos y se usa sin instalador. Encuentra el repositorio en <a href="https://github.com/inematds/crie-sem-programar" target="_blank" rel="noopener">github.com/inematds/crie-sem-programar</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos están en el <a href="https://github.com/inematds/crie-sem-programar/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, consulta la <a href="https://github.com/inematds/crie-sem-programar/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>. ¿Quieres pedirle más a la IA? Consulta <a href="https://inematds.github.io/prompts10x/guia/" target="_blank" rel="noopener">prompts10x</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>El mismo juego, dos instrucciones</h2>
+<figure class="largo"><img alt="Arriba, el personaje de la instrucción vaga salta. Abajo, el personaje de la instrucción detallada rueda por el suelo" height="368" loading="lazy" src="../assets/prova-esquiva.jpg" width="1400"/></figure>
+<p class="sub fonte">Arriba, «como en la vida real». La IA hizo que el personaje saltara. Abajo, al indicar el nombre del movimiento y los tiempos, la IA hizo que rodara por el suelo. Se probó cada instrucción una vez con la misma IA el 22 de diciembre de 2026. Las dos instrucciones están en el repositorio.</p>
+<div class="numeros">
+<div class="numero"><b>81.540</b><span>personas viendo la transmisión en vivo al mismo tiempo el 13 de diciembre de 2026. A principios de mes, los picos eran de 23 a 25 mil. Net Influencer.</span></div>
+<div class="numero"><b>US$ 8.215</b><span>en el medidor de Claude al terminar la transmisión en vivo que fue del 11 al 12 de diciembre de 2026. La cifra viene del medidor y el cobro sigue sin confirmarse. TechOrCoffee.</span></div>
+<div class="numero"><b>128</b><span>era el máximo de agentes que permitía la configuración sugerida por el líder de Codex. La cantidad que se usó sigue sin confirmarse. Publicación del 14 de diciembre de 2026.</span></div>
+<div class="numero"><b>30 de 30</b><span>pruebas automáticas del kit pasaron el 22 de diciembre de 2026.</span></div>
+</div>
+<p class="sub fonte">Fuentes en inglés consultadas el 22 de diciembre de 2026: <a href="https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/" target="_blank" rel="noopener">Net Influencer</a> · <a href="https://techorcoffee.com/blog/xqc-built-games-with-ai-agents-live-no-code-needed" target="_blank" rel="noopener">TechOrCoffee</a> · <a href="https://x.com/thsottiaux/status/2132327938427425201" target="_blank" rel="noopener">publicación sobre los 128 agentes</a> · <a href="https://teachsy.io/insights/xqc-vibe-coding/" target="_blank" rel="noopener">estado de los juegos al 16 de diciembre</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Describes lo que quieres, lo muestras y lo pruebas. La IA escribe el código.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratuito y abierto. La IA que crea el proyecto usa el plan de Claude o Codex que ya tienes.</p></details>
+<details><summary>¿Solo sirve para hacer juegos?</summary><p>No. Con el kit también puedes crear una página web, una hoja de cálculo con un script o una aplicación pequeña. El juego es el ejemplo porque fue lo que se creó en la transmisión en vivo.</p></details>
+<details><summary>¿Tengo que gritarle a la IA, como hacía él?</summary><p>No. Eso hizo reír a la gente en la transmisión en vivo. Lo que ayudó fue decir con claridad qué quería y probarlo en el momento.</p></details>
+<details><summary>¿Y si no sé cómo se llama lo que quiero?</summary><p>El kit incluye una instrucción lista para usar. Con ella, la IA te enseña diez términos de ese oficio con ejemplos antes de crear nada.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué idea tienes pendiente porque crees que primero debes aprender a programar?</h2>
+<p>El kit Crea sin programar es gratis en inema.club y puedes usarlo en línea.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/crie-sem-programar/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a><a href="https://github.com/inematds/crie-sem-programar" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Crea sin programar · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/crie-sem-programar" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='crie-sem-programar-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
