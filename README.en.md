@@ -40,6 +40,7 @@ Read the repository at https://github.com/inematds/crie-sem-programar (the READM
 | [Lauren Tan's post, December 11](https://x.com/poteto/status/2131297203998036158) | "generational prompter." She and Thariq from OpenAI joined the livestream on December 13 |
 | [Codex lead's post, December 14](https://x.com/thsottiaux/status/2132327938427425201) | a setting allows **up to** 128 agents. That is a ceiling, not measured usage |
 | [Teachsy, as of December 16](https://teachsy.io/insights/xqc-vibe-coding/) | the games had no public link or release date |
+| [MindStudio](https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer) | he had never heard of Git when it came up in his chat (secondary source) |
 | [Gizmodo, December 14](https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426) | criticism of how the streamer yelled at the AI |
 
 INEMA created the 4-corner grid and the guardrail count for teaching. INEMA developed the kit independently of the streamer and the companies mentioned.

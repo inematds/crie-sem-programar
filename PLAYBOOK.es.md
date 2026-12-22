@@ -98,6 +98,8 @@ Tarda de uno a tres minutos. **Verifica** que aparezca `<!DOCTYPE html>`. Si apa
 
 Con Codex:
 
+No probamos este comando; el de Claude Code sí.
+
 ```bash
 codex exec --skip-git-repo-check -s read-only -o ../meu-jogo/jogo.html - < ../meu-jogo/pedido.txt
 ```

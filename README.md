@@ -40,6 +40,7 @@ Leia o repositório https://github.com/inematds/crie-sem-programar (o README e a
 | [Post de Lauren Tan, 11/12](https://x.com/poteto/status/2131297203998036158) | "generational prompter"; ela e Thariq, da OpenAI, entraram na live em 13/12 |
 | [Post do líder do Codex, 14/12](https://x.com/thsottiaux/status/2132327938427425201) | ajuste que libera **até** 128 agentes; é teto, não uso medido |
 | [Teachsy, situação em 16/12](https://teachsy.io/insights/xqc-vibe-coding/) | os jogos não tinham link público nem data |
+| [MindStudio](https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer) | ele nunca tinha ouvido falar de Git quando o assunto apareceu no chat (fonte secundária) |
 | [Gizmodo, 14/12](https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426) | a crítica ao jeito de gritar com a IA |
 
 A grade dos 4 cantos e a contagem de trilhos são esquemas do INEMA para ensinar. O kit não é do streamer nem das empresas citadas.

@@ -98,6 +98,8 @@ This takes one to three minutes. **Check** that you see `<!DOCTYPE html>`. If yo
 
 With Codex, run the following command.
 
+We have not tested this command; we did test the Claude Code one.
+
 ```bash
 codex exec --skip-git-repo-check -s read-only -o ../meu-jogo/jogo.html - < ../meu-jogo/pedido.txt
 ```
