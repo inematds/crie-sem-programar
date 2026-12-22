@@ -50,13 +50,13 @@ python3 -m unittest discover -s tests
 
 **Verifica** que la última línea sea `OK` (correcto), después de `Ran 31 tests` (se ejecutaron 31 pruebas). Quédate en esta carpeta. Todos los comandos de abajo se ejecutan desde aquí.
 
-### Paso 2: descubrir tu espacio · 🧠 tú
+### Paso 2: descubrir tu esquina · 🧠 tú
 
 ```bash
 python3 -m kit grade
 ```
 
-Responde `s` o `n` a las 8 preguntas. **Verifica** que aparezca un cuadro con un punto `●` y la línea `Próximo passo` (Siguiente paso).
+Responde las 8 preguntas con `s` (sí) o `n` (no). **Verifica** que aparezca un cuadro con un punto `●` y la línea `Próximo passo` (Siguiente paso).
 
 ### Paso 3: elegir el lugar · ⚙️ script
 
@@ -72,13 +72,13 @@ python3 -m kit lugar "um jogo simples de navegador"
 python3 -m kit palavras "a esquiva precisa ficar boa" --area jogo
 ```
 
-**Verifica** que aparezcan `dodge roll com i-frames` (rodada evasiva con fotogramas de invulnerabilidad) y un pedido listo para usar. Ahora guarda el pedido completo, que combina ese término con el resto del juego.
+**Verifica** que aparezcan `dodge roll com i-frames` (voltereta evasiva con fotogramas de invulnerabilidad) y un pedido listo para usar. Ahora guarda el pedido completo, que combina ese término con el resto del juego.
 
 ```bash
 cat > ../meu-jogo/pedido.txt <<'FIM'
 Crea un juego 2D con vista lateral en un solo archivo HTML (canvas de 960x540, sin bibliotecas externas y sin sonido).
 Un personaje azul está en una arena. Los bloques rojos vienen desde la derecha por el suelo. Usa las flechas para moverte y la barra espaciadora para esquivar.
-La esquiva es una rodada (dodge roll) de 170 px en 320 ms con un giro completo, invulnerabilidad entre los 40 y los 280 ms y 120 ms de recuperación.
+La esquiva es una voltereta (dodge roll) de 170 px en 320 ms con un giro completo, invulnerabilidad entre los 40 y los 280 ms y 120 ms de recuperación.
 Muestra un marcador en español con la cantidad de bloques esquivados y de choques.
 Responde ÚNICAMENTE con el HTML completo, sin explicaciones y sin delimitadores de bloque de código.
 FIM
@@ -102,9 +102,9 @@ Con Codex:
 codex exec --skip-git-repo-check -s read-only -o ../meu-jogo/jogo.html - < ../meu-jogo/pedido.txt
 ```
 
-### Paso 6: probar el juego · 🧠 tú
+### Paso 6: probar de verdad · 🧠 tú
 
-Abre `meu-jogo/jogo.html` con doble clic. Muévete con las flechas y presiona la barra espaciadora cuando llegue el bloque. Después anota lo que viste (`bom`, `ruim` o `quebrou`).
+Abre `meu-jogo/jogo.html` con doble clic. Muévete con las flechas y presiona la barra espaciadora cuando llegue el bloque. Después anota lo que viste: `bom` (bien), `ruim` (mal) o `quebrou` (se rompió).
 
 ```bash
 python3 -m kit ciclo teste bom "rolou e passou pelo bloco" --pasta ../meu-jogo
@@ -118,14 +118,14 @@ cp ../meu-jogo/jogo.html ../meu-jogo/jogo-bom.html
 Escribe solo el cambio y envíalo junto con el juego actual.
 
 ```bash
-{ echo "Mude só isto no jogo abaixo: os blocos ficam 5% mais rápidos a cada 20 segundos, até o dobro da velocidade. Responda SOMENTE com o HTML completo, sem cercas de código."; cat ../meu-jogo/jogo.html; } > ../meu-jogo/mudanca.txt
+{ echo "Cambia solo esto en el juego de abajo: los bloques van un 5% más rápido cada 20 segundos, hasta el doble de la velocidad. Responde ÚNICAMENTE con el HTML completo, sin delimitadores de bloque de código."; cat ../meu-jogo/jogo.html; } > ../meu-jogo/mudanca.txt
 claude -p --tools "" < ../meu-jogo/mudanca.txt > ../meu-jogo/novo.html
 mv ../meu-jogo/novo.html ../meu-jogo/jogo.html
 ```
 
 Prueba y anota el resultado como en el paso 6. **Verifica** que aumente el número de pruebas y aparezca el tiempo promedio entre ellas.
 
-### Paso 8: ¿falló dos veces? Vuelve a la versión anterior · 🧠 tú
+### Paso 8: ¿se rompió dos veces? Vuelve a la última versión buena · 🧠 tú
 
 ```bash
 cp ../meu-jogo/jogo-bom.html ../meu-jogo/jogo.html
@@ -134,22 +134,22 @@ python3 -m kit ciclo ver --pasta ../meu-jogo
 
 **Verifica** que el juego vuelva a abrir como en la última versión buena.
 
-## 5. Programación y monitoreo
+## 5. Tareas automáticas y seguimiento
 
-Cada ronda empieza cuando tú la inicias. El registro queda en `meu-jogo/.ciclo.json`. Para empezar con otra idea, usa otra carpeta.
+No hay nada agendado: tú inicias cada ronda. El registro queda en `meu-jogo/.ciclo.json`. Para empezar con otra idea, usa otra carpeta.
 
 ## 6. Si algo sale mal
 
 | Qué aparece | Cómo corregirlo |
 |---|---|
 | El archivo empieza con tres acentos graves o con una frase | repite el paso 5. Si vuelve a ocurrir, borra del archivo todo lo que esté antes de `<!DOCTYPE` y después de `</html>` |
-| Pantalla en blanco en el navegador | anota `quebrou`, pide «la pantalla quedó en blanco, corrige solo eso» y adjunta el archivo, como en el paso 7 |
-| El movimiento salió diferente de lo que querías | falta un término. Ejecuta `palavras` otra vez o describe lo que se ve en un video corto del movimiento |
+| Pantalla en blanco en el navegador | anota `quebrou`, pide "la pantalla quedó en blanco, corrige solo eso" y adjunta el archivo, como en el paso 7 |
+| El movimiento salió diferente de lo que querías | falta un término. Ejecuta `palavras` otra vez o describe un video corto del movimiento |
 | `erro: já existe um ciclo nesta pasta` (error: ya existe un ciclo en esta carpeta) | ya empezaste ahí. Usa `ciclo ver` o crea otra carpeta |
-| `erro: o resultado é bom, ruim ou quebrou` (error: el resultado es bueno, malo o falló) | la primera palabra después de `teste` debe ser `bom`, `ruim` o `quebrou` |
+| `erro: o resultado é bom, ruim ou quebrou` (error: el resultado es bien, mal o se rompió) | la primera palabra después de `teste` debe ser `bom`, `ruim` o `quebrou` |
 
 ## 7. Próximos pasos
 
 - Reemplaza el juego por tu propia idea y repite los pasos 3 y 4 con ella.
-- Agrega el término que falta en tu oficio a `kit/dados/palavras.json` y luego ejecuta las pruebas.
+- Si falta un término de tu oficio, agrégalo a `kit/dados/palavras.json` y luego ejecuta las pruebas.
 - ¿Vas a manejar dinero, contraseñas o datos de clientes? Pídele a alguien del área que lo revise antes de abrirlo al público.

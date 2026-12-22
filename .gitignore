@@ -4,3 +4,5 @@ __pycache__/
 longrun/
 handoffs/
 .ciclo.json
+*.log
+guia/assets/*.png

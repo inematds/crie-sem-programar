@@ -1,12 +1,12 @@
 # 🎮 Crea sin programar
 
-[![Crea sin programar: cuatro pasos para que tú también crees con IA](guia/assets/banner-es.jpg)](https://inematds.github.io/crie-sem-programar/guia/es/)
+[![Crea sin programar: cuatro movimientos para que tú también crees con IA](guia/assets/banner-es.jpg)](https://inematds.github.io/crie-sem-programar/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## Qué es
 
-Un kit gratuito para quien tiene una idea para un juego, una página o una aplicación y nunca ha programado. En diciembre de 2026, un streamer que no sabía qué era Git creó juegos con IA en vivo, y varios ingenieros de empresas de IA se sumaron para ayudar. El kit reúne los cuatro pasos que funcionaron: mostrar lo que quieres, elegir un entorno con estructura, usar los términos del oficio y probar cada pocos minutos. Para usarlo, necesitas una computadora y una IA que pueda trabajar con archivos, como Claude Code o Codex.
+Un kit gratuito para quien tiene una idea para un juego, una página o una aplicación y nunca ha programado. En diciembre de 2026, un streamer que no sabía qué era Git creó juegos con IA en vivo, y varios ingenieros de empresas de IA se sumaron para ayudar. El kit reúne los cuatro movimientos que funcionaron: mostrar lo que quieres, elegir un lugar con rieles (ya trae piezas listas y contiene los errores), usar las palabras del oficio y probar cada pocos minutos. Para usarlo, necesitas una computadora y una IA que pueda trabajar con archivos, como Claude Code o Codex.
 
 ## 📖 Guía de uso
 
@@ -16,8 +16,8 @@ Guía completa (página de presentación y paso a paso): **https://inematds.gith
 
 | Perspectiva | Dónde | Para qué |
 |---|---|---|
-| **Roadmap (ruta)** | [la guía](https://inematds.github.io/crie-sem-programar/guia/es/) | entender los 4 pasos y qué ocurrió en la transmisión |
-| **Playbook** | [PLAYBOOK.md](PLAYBOOK.es.md) | pasar de una carpeta vacía a la primera versión que puedes abrir |
+| **Roadmap (ruta)** | [la guía](https://inematds.github.io/crie-sem-programar/guia/es/) | entender los 4 movimientos y qué ocurrió de verdad en la transmisión |
+| **Playbook** | [PLAYBOOK.es.md](PLAYBOOK.es.md) | pasar de una carpeta vacía a la primera versión que puedes abrir |
 | **Kit** | este repositorio | ejecutar `python3 -m kit <comando>` |
 
 ## Para empezar: pega este pedido en tu IA
@@ -25,24 +25,24 @@ Guía completa (página de presentación y paso a paso): **https://inematds.gith
 Abre Claude Code o Codex en una carpeta vacía y pega lo siguiente:
 
 ```text
-Lee el repositorio https://github.com/inematds/crie-sem-programar (el README y la carpeta kit). No sé programar y quiero crear algo contigo. Habla con palabras sencillas y no instales ni cambies nada hasta que te diga que sí. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Luego sigue este orden: 1) hazme las 8 preguntas de la cuadrícula, una a la vez, y dime en qué esquina estoy; 2) pídeme que te cuente mi idea en una frase y usa el comando lugar para mostrarme dónde construirla y qué límites tiene ese entorno; 3) pregúntame cómo quiero que quede, acepta una captura de pantalla o un video corto, y usa el comando palavras para armar el pedido con los términos del oficio y explicarme cada uno; 4) inicia un ciclo y construye solo la versión más pequeña que pueda abrir, y dime cómo probarla en menos de un minuto; 5) espera a que responda bom, ruim o quebrou, registra mi respuesta en el ciclo y sigue la recomendación que te dé. Haz un cambio a la vez. Usa un solo agente. Si falla dos veces seguidas, vuelve a la última versión que funcionaba. Las respuestas del kit están en portugués. Tradúcelas al español para mí.
+Lee el repositorio https://github.com/inematds/crie-sem-programar (el README y la carpeta kit). No sé programar y quiero crear algo contigo. Habla con palabras sencillas y no instales ni cambies nada hasta que te diga que sí. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Luego sigue este orden: 1) hazme las 8 preguntas de la cuadrícula, una a la vez, y dime en qué esquina estoy; 2) pídeme que te cuente mi idea en una frase y usa el comando lugar para mostrarme dónde construirla, con los límites; 3) pregúntame cómo quiero que quede, acepta una captura de pantalla o un video corto, y usa el comando palavras para armar el pedido con los términos del oficio y explicarme cada uno; 4) inicia un ciclo y construye solo la versión más pequeña que pueda abrir, y dime cómo probarla en menos de un minuto; 5) espera a que te responda bien, mal o se rompió. Regístralo en el ciclo como bom, ruim o quebrou, en ese orden, y sigue el consejo del kit. Haz un cambio a la vez. Usa un solo agente. Si se rompe dos veces seguidas, vuelve a la última versión buena. Las respuestas del kit están en portugués. Tradúcelas al español para mí.
 ```
 
-- **¿Solo quieres ver cómo funciona sin instalar nada?** Prueba en el navegador las dos versiones del mismo juego, hechas con dos pedidos: [el impreciso](https://inematds.github.io/crie-sem-programar/exemplos/esquiva/vago.html) y [el que usa los términos del oficio](https://inematds.github.io/crie-sem-programar/exemplos/esquiva/com-palavras.html).
+- **¿Solo quieres ver cómo funciona sin instalar nada?** Prueba en el navegador las dos versiones del mismo juego, hechas con dos pedidos: [el vago](https://inematds.github.io/crie-sem-programar/exemplos/esquiva/vago.html) y [el que usa las palabras del oficio](https://inematds.github.io/crie-sem-programar/exemplos/esquiva/com-palavras.html).
 - **¿Dónde lo descargo?** El kit viene en una carpeta de archivos y no requiere instalador. Repositorio: **https://github.com/inematds/crie-sem-programar**
 
 ## Fuentes (consultadas el 22/12/2026)
 
 | Fuente | Qué dice |
 |---|---|
-| [Net Influencer](https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/) | pico de 81.540 espectadores en la transmisión del 13/12, más del triple de los picos de principios de mes |
-| [TechOrCoffee](https://techorcoffee.com/blog/xqc-built-games-with-ai-agents-live-no-code-needed) | la voltereta grabada con la cámara web se convirtió en un movimiento del personaje; el medidor marcaba US$ 8.215,37 («lectura del medidor, no una factura confirmada») |
-| [Publicación de Lauren Tan, 11/12](https://x.com/poteto/status/2131297203998036158) | «generational prompter»; ella y Thariq, de OpenAI, se sumaron a la transmisión del 13/12 |
-| [Publicación del líder de Codex, 14/12](https://x.com/thsottiaux/status/2132327938427425201) | ajuste que habilita **hasta** 128 agentes; la cifra indica el máximo permitido |
+| [Net Influencer](https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/) | pico de 81,540 espectadores en la transmisión del 13/12, más del triple de los picos de principios de mes |
+| [TechOrCoffee](https://techorcoffee.com/blog/xqc-built-games-with-ai-agents-live-no-code-needed) | la voltereta grabada con la cámara web se convirtió en un movimiento del personaje; el medidor marcaba US$ 8,215.37 ("es la lectura de un medidor, no una factura confirmada") |
+| [Publicación de Lauren Tan, 11/12](https://x.com/poteto/status/2131297203998036158) | "generational prompter"; ella y Thariq, de OpenAI, se sumaron a la transmisión del 13/12 |
+| [Publicación del líder de Codex, 14/12](https://x.com/thsottiaux/status/2132327938427425201) | ajuste que habilita **hasta** 128 agentes; la cifra es el máximo, no cuántos se usaron |
 | [Teachsy, situación al 16/12](https://teachsy.io/insights/xqc-vibe-coding/) | los juegos aún no tenían enlace público ni fecha |
 | [Gizmodo, 14/12](https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426) | crítica a la forma en que le gritaba a la IA |
 
-La cuadrícula de las 4 esquinas y el conteo de apoyos de cada entorno son recursos didácticos de INEMA, que creó el kit de forma independiente del streamer y las empresas citadas.
+La cuadrícula de las 4 esquinas y el conteo de rieles son esquemas de INEMA para enseñar. El kit no es del streamer ni de las empresas citadas.
 
 ---
 
@@ -55,11 +55,11 @@ Quién lo hace: 🧠 sesión (tú, con o sin la ayuda de la IA) · ⚙️ script
 | 1 | Descargar el kit | `git clone https://github.com/inematds/crie-sem-programar && cd crie-sem-programar` | 🧠 |
 | 2 | Comprobar que todo funcione | `python3 -m unittest discover -s tests` → `Ran 31 tests … OK` (Se ejecutaron 31 pruebas … OK) | ⚙️ |
 | 3 | Descubrir tu esquina | `python3 -m kit grade` | 🧠 |
-| 4 | Elegir el entorno | `python3 -m kit lugar "controle de estoque da loja"` | ⚙️ |
-| 5 | Armar el pedido | `python3 -m kit palavras "quero uma página bonita pra minha loja"` | ⚙️ |
-| 6 | Poner en marcha el cronómetro | `python3 -m kit ciclo comeca "o boneco rola e desvia do bloco"` | 🧠 |
+| 4 | Elegir el lugar | `python3 -m kit lugar "un control de inventario para mi tienda"` | ⚙️ |
+| 5 | Armar el pedido | `python3 -m kit palavras "quiero una página bonita para mi tienda"` | ⚙️ |
+| 6 | Poner en marcha el reloj | `python3 -m kit ciclo comeca "o boneco rola e desvia do bloco"` | 🧠 |
 | 7 | Construir la versión más pequeña | pega el pedido en Claude Code o Codex | 🤖 |
-| 8 | Probar y anotar | `python3 -m kit ciclo teste bom "rolou"` · `ruim` · `quebrou` | 🧠 |
+| 8 | Probar y anotar | `python3 -m kit ciclo teste bom "rolou"` (bien) · `ruim` (mal) · `quebrou` (se rompió) | 🧠 |
 | 9 | Seguir la recomendación y volver al 7 | `python3 -m kit ciclo ver` | ⚙️ |
 
 ## Instalación técnica
@@ -71,9 +71,9 @@ Quién lo hace: 🧠 sesión (tú, con o sin la ayuda de la IA) · ⚙️ script
 | Comando | Qué hace |
 |---|---|
 | `python3 -m kit grade [--respostas s,n,…]` | 8 preguntas → una de las 4 esquinas y el siguiente paso |
-| `python3 -m kit lugar "<ideia>"` | muestra qué entornos sirven, qué apoyos ofrece cada uno, cómo probar y cuál es el límite |
+| `python3 -m kit lugar "<ideia>"` | muestra qué lugares sirven, qué rieles tiene cada uno, cómo probar y cuál es el límite |
 | `python3 -m kit palavras "<frase>" [--area jogo\|imagem\|site\|app]` | ofrece términos del oficio y un pedido listo para usar; reconoce frases en PT, EN y ES |
-| `python3 -m kit ciclo comeca\|teste\|ver [--pasta P]` | cronometra la prueba y guarda `.ciclo.json` en la carpeta |
+| `python3 -m kit ciclo comeca\|teste\|ver [--pasta P]` | reloj de las pruebas; guarda `.ciclo.json` en la carpeta |
 | `python3 -m kit conta --agentes N --rodadas N --por-rodada X [--limite Y]` | multiplica **tus** números; el kit no incluye precios de servicios |
 
 Todos aceptan `--json`. Si hay un error de uso, el comando sale con el código 2.
@@ -91,28 +91,28 @@ Mais agentes gastam mais; não deixam um pedido confuso mais claro.
 (1 agente × 10 rondas = 5  
 128 agentes × 10 rondas = 640 (128 veces más)  
 Eso equivale al 320% de tu límite de 200. Con 128 agentes puedes hacer 3 rondas completas.  
-Agregar agentes aumenta el gasto y deja igual de confuso un pedido poco claro.)
+Más agentes gastan más; no aclaran un pedido confuso.)
 
 ### Archivos
 
 | Ruta | Para qué |
 |---|---|
 | `kit/grade.py` | las 8 preguntas y las 4 esquinas |
-| `kit/lugar.py` · `kit/dados/lugares.json` | 6 entornos y los apoyos de cada uno |
+| `kit/lugar.py` · `kit/dados/lugares.json` | 6 lugares y los rieles de cada uno |
 | `kit/palavras.py` · `kit/dados/palavras.json` | 17 términos, con expresiones que los activan en 3 idiomas |
-| `kit/ciclo.py` | el cronómetro de la prueba |
+| `kit/ciclo.py` | el reloj de las pruebas |
 | `kit/conta.py` | el cálculo del gasto de los agentes |
 | `exemplos/esquiva/` | los dos pedidos y los dos juegos, tal como los entregó la IA |
 | `tests/test_kit.py` | 31 pruebas |
 
 ### Cómo se hizo la prueba de la esquiva
 
-Los dos pedidos tienen el mismo comienzo y solo cambia la frase sobre la esquiva (`exemplos/esquiva/pedido-*.txt`). Cada uno se ejecutó **una vez**, el 22/12/2026, con `claude -p --model claude-sonnet-5-5 --tools ""`, y el HTML se guardó sin retoques. El pedido impreciso produjo un salto y el que usó los términos del oficio produjo una voltereta. Otra ronda puede dar un resultado distinto.
+Los dos pedidos tienen el mismo comienzo y solo cambia la frase sobre la esquiva (`exemplos/esquiva/pedido-*.txt`). Cada uno se ejecutó **una vez**, el 22/12/2026, con `claude -p --model claude-sonnet-5-5 --tools ""`, y el HTML se guardó sin retoques. El pedido vago produjo un salto y el que usó las palabras del oficio produjo la voltereta. Es un ejemplo, no una estadística: otra ronda puede dar un resultado distinto.
 
 ### Límites
 
-- Los apoyos asignados a cada entorno reflejan nuestro criterio y se pueden consultar en `lugares.json`. Si no estás de acuerdo, puedes cambiarlos.
-- `palavras` busca términos en una lista. Cuando no reconoce ninguno, te avisa y te da un pedido que puedes usar para que la IA te enseñe.
+- Los rieles de cada lugar reflejan nuestro criterio y están a la vista en `lugares.json`. Si no estás de acuerdo, puedes cambiarlos.
+- `palavras` busca términos en una lista; no entiende la frase. Cuando no reconoce ninguno, te avisa y te da un pedido que puedes usar para que la IA te enseñe.
 - Las respuestas del kit aparecen en portugués.
 
 ## Guías relacionadas

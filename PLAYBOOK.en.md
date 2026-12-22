@@ -15,7 +15,7 @@ idea ──▶ place ──▶ words ──▶ AI builds ──▶ you test ─�
 
 ## 2. Before you start
 
-| What you need | How to check | Cost (22/12/2026) |
+| What you need | How to check | Cost (December 22, 2026) |
 |---|---|---|
 | Python 3.10 or later | `python3 --version` | free |
 | Git (keeps track of project versions) | `git --version` | free |
@@ -50,13 +50,13 @@ python3 -m unittest discover -s tests
 
 **Check** that the last line is `OK`, after `Ran 31 tests`. Stay in this folder. Run all the commands below from here.
 
-### Step 2: find where you fit · 🧠 you
+### Step 2: find your corner · 🧠 you
 
 ```bash
 python3 -m kit grade
 ```
 
-Answer the 8 questions with `s` or `n`. **Check** that you see a chart with a `●` marker and a line that reads `Próximo passo` (Next step).
+Answer the 8 questions with `s` (yes) or `n` (no). **Check** that you see a chart with a `●` marker and a line that reads `Próximo passo` (Next step).
 
 ### Step 3: choose where to build · ⚙️ script
 
@@ -104,7 +104,7 @@ codex exec --skip-git-repo-check -s read-only -o ../meu-jogo/jogo.html - < ../me
 
 ### Step 6: play-test the game · 🧠 you
 
-Double-click `meu-jogo/jogo.html` to open it. Move with the arrow keys and press Space when the block reaches you. Then record what happened (`bom`, `ruim`, or `quebrou`).
+Double-click `meu-jogo/jogo.html` to open it. Move with the arrow keys and press Space when the block reaches you. Then record what happened as `bom` (good), `ruim` (bad), or `quebrou` (broken).
 
 ```bash
 python3 -m kit ciclo teste bom "rolou e passou pelo bloco" --pasta ../meu-jogo
@@ -118,7 +118,7 @@ cp ../meu-jogo/jogo.html ../meu-jogo/jogo-bom.html
 Describe just the change and send it to the AI along with the current game.
 
 ```bash
-{ echo "Mude só isto no jogo abaixo: os blocos ficam 5% mais rápidos a cada 20 segundos, até o dobro da velocidade. Responda SOMENTE com o HTML completo, sem cercas de código."; cat ../meu-jogo/jogo.html; } > ../meu-jogo/mudanca.txt
+{ echo "Change only this in the game below: the blocks get 5% faster every 20 seconds, up to double the speed. Return ONLY the complete HTML, with no code fences."; cat ../meu-jogo/jogo.html; } > ../meu-jogo/mudanca.txt
 claude -p --tools "" < ../meu-jogo/mudanca.txt > ../meu-jogo/novo.html
 mv ../meu-jogo/novo.html ../meu-jogo/jogo.html
 ```
@@ -136,14 +136,14 @@ python3 -m kit ciclo ver --pasta ../meu-jogo
 
 ## 5. Scheduling and monitoring
 
-You start each round yourself. The log is stored in `meu-jogo/.ciclo.json`. Use a different folder for each new idea.
+Nothing is scheduled. You start each round yourself. The log is stored in `meu-jogo/.ciclo.json`. Use a different folder for each new idea.
 
 ## 6. Troubleshooting
 
 | What you see | How to fix it |
 |---|---|
 | The file starts with three backticks or a sentence | Repeat step 5. If it happens again, delete everything in the file before `<!DOCTYPE` and after `</html>`. |
-| The browser shows a blank screen | Record `quebrou`, ask “the screen went blank, fix only that,” and send the file along as in step 7. |
+| The browser shows a blank screen | Record `quebrou`, ask "the screen went blank, fix only that," and send the file along as in step 7. |
 | The movement feels different from what you wanted | Look for a more precise term. Run `palavras` again or describe what you see in a short clip of the movement. |
 | `erro: já existe um ciclo nesta pasta` (error: a cycle already exists in this folder) | You've already started a cycle there. Use `ciclo ver` or create a different folder. |
 | `erro: o resultado é bom, ruim ou quebrou` (error: the result must be good, bad, or broken) | The first word after `teste` must be one of those three options. |

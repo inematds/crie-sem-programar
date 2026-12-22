@@ -6,7 +6,7 @@
 
 ## What it is
 
-A free kit for anyone who has an idea for a game, a web page, or an app and has never written code. In December 2026, a streamer who didn’t know what Git was built games with AI live, and engineers from AI companies joined to help. The kit lays out the four moves that worked. Show what you want, choose a place with built-in guidance, use the terms of the trade, and test every few minutes. To use it, you need a computer and an AI tool that can work with files, such as Claude Code or Codex.
+A free kit for anyone who has an idea for a game, a web page, or an app and has never written code. In December 2026, a streamer who didn't know what Git was built games with AI live, and engineers from AI companies joined to help. The kit lays out the four moves that worked. Show what you want, choose a place with guardrails, use the terms of the trade, and test every few minutes. To use it, you need a computer and an AI tool that can work with files, such as Claude Code or Codex.
 
 ## 📖 User guide
 
@@ -14,10 +14,10 @@ The full guide, including the landing page and step-by-step instructions, is at 
 
 ## Three views
 
-| View | Where | What it’s for |
+| View | Where | What it's for |
 |---|---|---|
 | **Roadmap (learning path)** | [the guide](https://inematds.github.io/crie-sem-programar/guia/en/) | understand the 4 moves and what happened on the livestream |
-| **Playbook** | [PLAYBOOK.md](PLAYBOOK.en.md) | go from an empty folder to the first version you can open |
+| **Playbook** | [PLAYBOOK.en.md](PLAYBOOK.en.md) | go from an empty folder to the first version you can open |
 | **Kit** | this repository | run `python3 -m kit <comando>` |
 
 ## To get started, paste this prompt into your AI
@@ -25,24 +25,24 @@ The full guide, including the landing page and step-by-step instructions, is at 
 Open Claude Code or Codex in an empty folder and paste the following.
 
 ```text
-Read the repository at https://github.com/inematds/crie-sem-programar (the README and the kit folder). I don’t know how to code, and I want to create something with you. Use plain language and wait for my approval before installing or changing anything. Once I say yes, download the kit to one of my folders, run the tests, and show me that they passed. Then follow these steps in order: 1) Ask me the 8 grid questions one at a time and tell me which corner I’m in. 2) Ask me to describe my idea in one sentence, then use the lugar command to show me where I can build it and explain the limits. 3) Ask me what I want the result to look like, accept a screenshot or short video, and use the palavras command to write the prompt with the terms of the trade, explaining each one. 4) Start a cycle and build only the smallest version I can open. Tell me how to test it in under a minute. 5) Wait for me to reply bom, ruim, or quebrou, record my answer in the cycle, and follow the kit’s advice. Make one change at a time. Use one agent only. If it breaks twice in a row, roll back to the last working version. The kit’s responses are in Portuguese. Translate them into English for me.
+Read the repository at https://github.com/inematds/crie-sem-programar (the README and the kit folder). I don't know how to code, and I want to create something with you. Use plain language and wait for my approval before installing or changing anything. Once I say yes, download the kit to one of my folders, run the tests, and show me that they passed. Then follow these steps in order: 1) Ask me the 8 grid questions one at a time and tell me which corner I'm in. 2) Ask me to describe my idea in one sentence, then use the lugar command to show me where I can build it and explain the limits. 3) Ask me what I want the result to look like, accept a screenshot or short video, and use the palavras command to write the prompt with the terms of the trade, explaining each one. 4) Start a cycle and build only the smallest version I can open. Tell me how to test it in under a minute. 5) Wait for me to say good, bad, or broken. Record it in the cycle as bom, ruim, or quebrou, and follow the kit's advice. Make one change at a time. Use one agent only. If it breaks twice in a row, roll back to the last working version. The kit's responses are in Portuguese. Translate them into English for me.
 ```
 
 - **Just want to try it without installing anything?** Play the same game in your browser, built from two prompts: [the vague one](https://inematds.github.io/crie-sem-programar/exemplos/esquiva/vago.html) and [the one that uses the terms of the trade](https://inematds.github.io/crie-sem-programar/exemplos/esquiva/com-palavras.html).
 - **Where can I download it?** The kit comes as a folder of files and needs no installer. The repository is at **https://github.com/inematds/crie-sem-programar**
 
-## Sources (accessed on 22/12/2026)
+## Sources (accessed on December 22, 2026)
 
 | Source | What it says |
 |---|---|
-| [Net Influencer](https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/) | the 13/12 livestream peaked at 81.540 viewers, more than triple the peaks from early in the month |
-| [TechOrCoffee](https://techorcoffee.com/blog/xqc-built-games-with-ai-agents-live-no-code-needed) | the roll filmed on a webcam became a character move. The meter showed US$ 8.215,37, and the bill was unconfirmed |
-| [Lauren Tan’s post, 11/12](https://x.com/poteto/status/2131297203998036158) | “generational prompter.” She and Thariq from OpenAI joined the livestream on 13/12 |
-| [Codex lead’s post, 14/12](https://x.com/thsottiaux/status/2132327938427425201) | a setting allows **up to** 128 agents. The figure is the maximum, and actual usage was unreported |
-| [Teachsy, as of 16/12](https://teachsy.io/insights/xqc-vibe-coding/) | the games had no public link or release date |
-| [Gizmodo, 14/12](https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426) | criticism of how the streamer yelled at the AI |
+| [Net Influencer](https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/) | the December 13 livestream peaked at 81,540 viewers, more than triple the peaks from early in the month |
+| [TechOrCoffee](https://techorcoffee.com/blog/xqc-built-games-with-ai-agents-live-no-code-needed) | the roll filmed on a webcam became a character move. The meter showed US$8,215.37 (a meter reading, not a confirmed bill) |
+| [Lauren Tan's post, December 11](https://x.com/poteto/status/2131297203998036158) | "generational prompter." She and Thariq from OpenAI joined the livestream on December 13 |
+| [Codex lead's post, December 14](https://x.com/thsottiaux/status/2132327938427425201) | a setting allows **up to** 128 agents. That is a ceiling, not measured usage |
+| [Teachsy, as of December 16](https://teachsy.io/insights/xqc-vibe-coding/) | the games had no public link or release date |
+| [Gizmodo, December 14](https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426) | criticism of how the streamer yelled at the AI |
 
-INEMA created the 4-corner grid and the way it counts built-in safeguards for teaching. INEMA developed the kit independently of the streamer and the companies mentioned.
+INEMA created the 4-corner grid and the guardrail count for teaching. INEMA developed the kit independently of the streamer and the companies mentioned.
 
 ---
 
@@ -55,8 +55,8 @@ INEMA created the 4-corner grid and the way it counts built-in safeguards for te
 | 1 | Download the kit | `git clone https://github.com/inematds/crie-sem-programar && cd crie-sem-programar` | 🧠 |
 | 2 | Check that everything works | `python3 -m unittest discover -s tests` → `Ran 31 tests … OK` | ⚙️ |
 | 3 | Find your corner | `python3 -m kit grade` | 🧠 |
-| 4 | Choose where to build | `python3 -m kit lugar "controle de estoque da loja"` | ⚙️ |
-| 5 | Write the prompt | `python3 -m kit palavras "quero uma página bonita pra minha loja"` | ⚙️ |
+| 4 | Choose where to build | `python3 -m kit lugar "a tool to track my store inventory"` | ⚙️ |
+| 5 | Write the prompt | `python3 -m kit palavras "I want a beautiful page for my store"` | ⚙️ |
 | 6 | Start the timer | `python3 -m kit ciclo comeca "o boneco rola e desvia do bloco"` | 🧠 |
 | 7 | Build the smallest version | paste the prompt into Claude Code or Codex | 🤖 |
 | 8 | Test and record the result | `python3 -m kit ciclo teste bom "rolou"` · `ruim` · `quebrou` | 🧠 |
@@ -64,21 +64,21 @@ INEMA created the 4-corner grid and the way it counts built-in safeguards for te
 
 ## Technical setup
 
-**Prerequisites** are Python 3.10+ (tested with 3.12 on Linux, 22/12/2026). The kit uses only the standard library and requires no internet access, account, API, or model.
+**Prerequisites** are Python 3.10+ (tested with 3.12 on Linux, December 22, 2026). The kit uses only the standard library and requires no internet access, account, API, or model.
 
 ### Commands
 
 | Command | What it does |
 |---|---|
 | `python3 -m kit grade [--respostas s,n,…]` | 8 questions → one of the 4 corners and the next step |
-| `python3 -m kit lugar "<ideia>"` | shows suitable places to build, their built-in safeguards, how to test, and the limits |
+| `python3 -m kit lugar "<ideia>"` | shows suitable places to build, their guardrails, how to test, and the limits |
 | `python3 -m kit palavras "<frase>" [--area jogo\|imagem\|site\|app]` | provides terms of the trade and a ready-to-use prompt. It recognizes phrases in PT, EN, and ES |
 | `python3 -m kit ciclo comeca\|teste\|ver [--pasta P]` | times the test and writes `.ciclo.json` to the folder |
 | `python3 -m kit conta --agentes N --rodadas N --por-rodada X [--limite Y]` | multiplies **your** figures. The kit provides no service pricing |
 
 All commands accept `--json`. Usage errors return exit code 2.
 
-Here’s an example from an actual run.
+Here's an example from an actual run.
 
 ```text
 $ python3 -m kit conta --agentes 128 --rodadas 10 --por-rodada 0.5 --limite 200
@@ -88,14 +88,14 @@ Isso é 320% do seu limite de 200. Com 128 agentes cabem 3 rodadas inteiras.
 Mais agentes gastam mais; não deixam um pedido confuso mais claro.
 ```
 
-(1 agent × 10 rounds = 5. 128 agents × 10 rounds = 640 (128 times as much). That’s 320% of your limit of 200. With 128 agents, you can afford 3 full rounds. More agents cost more and do nothing to clarify a confusing prompt.)
+(1 agent × 10 rounds = 5. 128 agents × 10 rounds = 640 (128 times as much). That's 320% of your limit of 200. With 128 agents, you can afford 3 full rounds. More agents cost more and do nothing to clarify a confusing prompt.)
 
 ### Files
 
-| Path | What it’s for |
+| Path | What it's for |
 |---|---|
 | `kit/grade.py` | the 8 questions and the 4 corners |
-| `kit/lugar.py` · `kit/dados/lugares.json` | 6 places to build and the safeguards each provides |
+| `kit/lugar.py` · `kit/dados/lugares.json` | 6 places to build and the guardrails of each one |
 | `kit/palavras.py` · `kit/dados/palavras.json` | 17 terms, with trigger phrases in 3 languages |
 | `kit/ciclo.py` | the test timer |
 | `kit/conta.py` | the agent cost calculation |
@@ -104,17 +104,17 @@ Mais agentes gastam mais; não deixam um pedido confuso mais claro.
 
 ### How the dodge test was run
 
-The two prompts start the same way and differ only in how they describe the dodge (`exemplos/esquiva/pedido-*.txt`). Each prompt ran **once** on 22/12/2026 with `claude -p --model claude-sonnet-5-5 --tools ""`, and we saved the HTML as generated. The vague prompt produced a jump. The prompt that used the terms of the trade produced a roll. This is a single example. Another run could produce a different result.
+The two prompts start the same way and differ only in how they describe the dodge (`exemplos/esquiva/pedido-*.txt`). Each prompt ran **once** on December 22, 2026 with `claude -p --model claude-sonnet-5-5 --tools ""`, and we saved the HTML as generated. The vague prompt produced a jump. The prompt that used the terms of the trade produced a roll. It is an example, not a statistic. Another run could produce a different result.
 
 ### Limits
 
-- We used our own judgment to assess the safeguards each place provides. You can see our ratings in `lugares.json` and change them if you disagree.
-- `palavras` looks for terms in a list. If it finds no match, it tells you and gives you a prompt to ask the AI to explain.
-- The kit’s output is in Portuguese.
+- We used our own judgment to assess the guardrails of each place. You can see our ratings in `lugares.json` and change them if you disagree.
+- `palavras` looks for terms in a list; it doesn't understand the sentence. If it finds no match, it tells you and gives you a prompt that asks the AI to teach you.
+- The kit's output is in Portuguese.
 
 ## Related guides
 
-- [prompts10x](https://inematds.github.io/prompts10x/guia/) (ask more of AI and set clear criteria) · [Cross-review](https://inematds.github.io/revisao-cruzada/guia/) (have one AI check another’s work)
+- [prompts10x](https://inematds.github.io/prompts10x/guia/) (ask more of AI and set clear criteria) · [Cross-review](https://inematds.github.io/revisao-cruzada/guia/) (have one AI check another's work)
 
 ---
 
