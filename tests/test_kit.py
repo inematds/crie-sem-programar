@@ -86,6 +86,11 @@ class Palavras(unittest.TestCase):
         self.assertIn("tempo de carregamento", self.termos("la página tarda mucho"))
         self.assertIn("core loop", self.termos("el juego es aburrido"))
 
+    def test_dono_de_loja(self):
+        self.assertIn("hierarquia visual", self.termos("quero uma página bonita pra minha loja"))
+        self.assertIn("hierarquia visual", self.termos("quero um site bonito para minha loja", "site"))
+        self.assertEqual(lugar.escolher("um formulário de pedidos")[0]["nome"], "Planilha com script (Google Planilhas)")
+
     def test_palavra_inteira(self):
         # "cor" não pode casar dentro de "corrida"
         self.assertNotIn("paleta e contraste", self.termos("um jogo de corrida"))

@@ -48,7 +48,7 @@ cd crie-sem-programar
 python3 -m unittest discover -s tests
 ```
 
-**Conferir:** a última linha é `OK`, depois de `Ran 30 tests`. Fique nesta pasta: todos os comandos abaixo rodam daqui.
+**Conferir:** a última linha é `OK`, depois de `Ran 31 tests`. Fique nesta pasta: todos os comandos abaixo rodam daqui.
 
 ### Passo 2: descobrir o seu canto · 🧠 você
 

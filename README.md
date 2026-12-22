@@ -53,10 +53,10 @@ Quem faz: 🧠 sessão (você, com ou sem a IA ao lado) · ⚙️ script · 🤖
 | # | Passo | Comando | Quem |
 |---|---|---|---|
 | 1 | Baixar o kit | `git clone https://github.com/inematds/crie-sem-programar && cd crie-sem-programar` | 🧠 |
-| 2 | Conferir que está tudo certo | `python3 -m unittest discover -s tests` → `Ran 30 tests … OK` | ⚙️ |
+| 2 | Conferir que está tudo certo | `python3 -m unittest discover -s tests` → `Ran 31 tests … OK` | ⚙️ |
 | 3 | Descobrir o seu canto | `python3 -m kit grade` | 🧠 |
 | 4 | Escolher o lugar | `python3 -m kit lugar "controle de estoque da loja"` | ⚙️ |
-| 5 | Montar o pedido | `python3 -m kit palavras "a esquiva está dura, quero tipo vida real"` | ⚙️ |
+| 5 | Montar o pedido | `python3 -m kit palavras "quero uma página bonita pra minha loja"` | ⚙️ |
 | 6 | Começar o relógio | `python3 -m kit ciclo comeca "o boneco rola e desvia do bloco"` | 🧠 |
 | 7 | Construir a menor versão | cole o pedido no Claude Code ou no Codex | 🤖 |
 | 8 | Testar e anotar | `python3 -m kit ciclo teste bom "rolou"` · `ruim` · `quebrou` | 🧠 |
@@ -98,7 +98,7 @@ Mais agentes gastam mais; não deixam um pedido confuso mais claro.
 | `kit/ciclo.py` | o relógio do teste |
 | `kit/conta.py` | a conta dos agentes |
 | `exemplos/esquiva/` | os dois pedidos e os dois jogos, como a IA entregou |
-| `tests/test_kit.py` | 30 testes |
+| `tests/test_kit.py` | 31 testes |
 
 ### Como foi feito o teste da esquiva
 
