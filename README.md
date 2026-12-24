@@ -45,6 +45,25 @@ Leia o repositório https://github.com/inematds/crie-sem-programar (o README e a
 
 A grade dos 4 cantos e a contagem de trilhos são esquemas do INEMA para ensinar. O kit não é do streamer nem das empresas citadas.
 
+## O que vem no kit
+
+Este kit serve para levar a sua ideia de jogo, página ou aplicativo à primeira versão que abre e funciona, com a ajuda de uma IA, mesmo sem saber programar. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Grade dos 4 cantos](kit/grade.py)**: faz 8 perguntas de sim ou não, mostra em que canto você está e diz o próximo passo.
+- **[Escolha do lugar](kit/lugar.py)**: procura, entre 6 lugares, os que combinam com a sua ideia e mostra as facilidades, como testar e o limite de cada um.
+- **[Palavras do ofício](kit/palavras.py)**: acha na sua frase os termos que um profissional usaria, explica cada um e monta o pedido para colar na IA.
+- **[Relógio do teste](kit/ciclo.py)**: anota cada teste como bom, ruim ou quebrou, mostra o tempo entre eles e aconselha o que fazer agora.
+- **[Conta dos agentes](kit/conta.py)**: multiplica os seus números e mostra quanto gastam vários agentes, que são IAs trabalhando ao mesmo tempo.
+
+**O que vem junto**
+
+- **[Listas que você pode mudar](kit/dados)**: guardam os 6 lugares e os 17 termos em arquivos de texto, para você ler, discordar e acrescentar os seus.
+- **[Playbook passo a passo](PLAYBOOK.md)**: leva você da pasta vazia a um jogo pequeno no navegador, com o que conferir em cada passo e o que fazer se der errado.
+- **[Exemplo da esquiva](exemplos/esquiva)**: traz dois pedidos, um vago e um com as palavras certas, e o jogo que a IA entregou para cada um, para você comparar.
+- **[Testes do kit](tests/test_kit.py)**: conferem, com 31 verificações automáticas, se as peças do kit respondem como deveriam no seu computador.
+
 ---
 
 ## O processo, do início ao fim

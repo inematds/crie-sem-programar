@@ -45,6 +45,25 @@ Read the repository at https://github.com/inematds/crie-sem-programar (the READM
 
 INEMA created the 4-corner grid and the guardrail count for teaching. INEMA developed the kit independently of the streamer and the companies mentioned.
 
+## What’s in the kit
+
+This kit helps you turn your idea for a game, web page, or app into a first version you can open and use, with help from AI, even if you don't know how to code. Here’s what you get:
+
+**The main pieces**
+
+- **[Four-corner grid](kit/grade.py)**: asks 8 yes-or-no questions, shows which corner you're in, and tells you what to do next.
+- **[Where to build](kit/lugar.py)**: finds which of the 6 places fit your idea and shows each one's guardrails, how to test there, and where you'll hit a limit.
+- **[The right words for your prompt](kit/palavras.py)**: finds the terms a pro would use for what you describe, explains each one, and puts together a prompt you can paste into your AI.
+- **[Test timer](kit/ciclo.py)**: logs each test as good, bad, or broken, shows the time between tests, and suggests what to do next.
+- **[Agent cost calculator](kit/conta.py)**: multiplies the numbers you enter to show what it costs to run several AI agents at the same time.
+
+**What comes with the kit**
+
+- **[Editable lists](kit/dados)**: store the 6 places and 17 terms in text files so you can read them, change anything you disagree with, and add your own entries.
+- **[Step-by-step playbook](PLAYBOOK.en.md)**: takes you from an empty folder to a small game you can play in your browser, with what to check at each step and what to do if something goes wrong.
+- **[Dodge example](exemplos/esquiva)**: gives you two prompts, one vague and one with the right words, and the game the AI built from each so you can compare them.
+- **[Kit tests](tests/test_kit.py)**: run 31 automated checks to see whether the kit's pieces work as expected on your computer.
+
 ---
 
 ## The process from start to finish

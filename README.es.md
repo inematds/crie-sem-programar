@@ -45,6 +45,25 @@ Lee el repositorio https://github.com/inematds/crie-sem-programar (el README y l
 
 La cuadrícula de las 4 esquinas y el conteo de rieles son esquemas de INEMA para enseñar. El kit no es del streamer ni de las empresas citadas.
 
+## Qué incluye el kit
+
+Este kit te ayuda a llevar tu idea para un juego, una página o una aplicación a una primera versión que abre y funciona, con ayuda de una IA, aunque no sepas programar. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Mapa de las 4 esquinas](kit/grade.py)**: te hace 8 preguntas de sí o no, te muestra en qué esquina estás y te dice cuál es el próximo paso.
+- **[Elección del lugar](kit/lugar.py)**: busca entre 6 lugares los que sirven para tu idea y te muestra qué rieles tiene cada uno, cómo probar y cuál es su límite.
+- **[Palabras del oficio](kit/palavras.py)**: identifica en tu frase los términos que usaría un profesional, te explica cada uno y arma un pedido que puedes pegar en la IA.
+- **[Reloj de pruebas](kit/ciclo.py)**: anota el resultado de cada prueba (bien, mal o se rompió), te muestra cuánto tiempo pasó entre una y otra y te recomienda qué hacer ahora.
+- **[Calculadora de costos de agentes](kit/conta.py)**: multiplica los números que ingresas y te muestra cuánto gastan varios agentes, que son IAs que trabajan al mismo tiempo.
+
+**Lo que viene incluido**
+
+- **[Listas que puedes editar](kit/dados)**: guardan los 6 lugares y los 17 términos en archivos de texto para que los leas, cuestiones lo que dicen y hagas tus propios aportes.
+- **[Playbook paso a paso](PLAYBOOK.es.md)**: te lleva de una carpeta vacía a un juego pequeño que puedes abrir en el navegador, con indicaciones sobre qué revisar en cada paso y qué hacer si algo sale mal.
+- **[Ejemplo de la esquiva](exemplos/esquiva)**: incluye dos pedidos, uno vago y otro con las palabras adecuadas, y el juego que entregó la IA para cada uno, para que puedas compararlos.
+- **[Pruebas del kit](tests/test_kit.py)**: comprueban con 31 verificaciones automáticas que las piezas del kit respondan como deberían en tu computadora.
+
 ---
 
 ## El proceso, de principio a fin
