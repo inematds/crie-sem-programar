@@ -45,6 +45,13 @@ Lee el repositorio https://github.com/inematds/crie-sem-programar (el README y l
 
 La cuadrícula de las 4 esquinas y el conteo de rieles son esquemas de INEMA para enseñar. El kit no es del streamer ni de las empresas citadas.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y el kit no cobra por uso. Para crear, necesitas una computadora y una IA que pueda modificar archivos, como Claude Code o Codex, con el plan que ya tienes. Cada pedido gasta el límite de ese plan. El precio del plan, revísalo en el sitio oficial.
+
+- **🧠 IA:** Claude Code o Codex crea la primera versión y hace cada cambio. Cada pedido gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** Las 8 preguntas, la elección del lugar, las palabras del oficio, el reloj de la prueba y la cuenta de los agentes funcionan en tu computadora, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a llevar tu idea para un juego, una página o una aplicación a una primera versión que abre y funciona, con ayuda de una IA, aunque no sepas programar. Para eso, recibes lo siguiente:

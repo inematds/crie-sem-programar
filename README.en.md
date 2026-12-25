@@ -45,6 +45,13 @@ Read the repository at https://github.com/inematds/crie-sem-programar (the READM
 
 INEMA created the 4-corner grid and the guardrail count for teaching. INEMA developed the kit independently of the streamer and the companies mentioned.
 
+## How much it costs
+
+The guide and the kit are free, and the kit doesn't charge for use. To build something, you need a computer and an AI that can work with files, like Claude Code or Codex, with your current plan. Each request uses up part of that plan's limit. For the plan's price, check the official website.
+
+- **🧠 AI:** Claude Code or Codex builds the first version and makes each change. Each request uses up part of your plan's limit.
+- **⚙️ Software, no AI:** The 8 questions, the choice of place, the professional terms, the test timer, and the agent cost math all run on your computer, without using any AI.
+
 ## What’s in the kit
 
 This kit helps you turn your idea for a game, web page, or app into a first version you can open and use, with help from AI, even if you don't know how to code. Here’s what you get:

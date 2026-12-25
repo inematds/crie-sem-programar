@@ -45,6 +45,13 @@ Leia o repositório https://github.com/inematds/crie-sem-programar (o README e a
 
 A grade dos 4 cantos e a contagem de trilhos são esquemas do INEMA para ensinar. O kit não é do streamer nem das empresas citadas.
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e o kit não cobra por uso. Para criar, você precisa de um computador e de uma IA que mexe em arquivos, como o Claude Code ou o Codex, no plano que você já tem. Cada pedido gasta o limite desse plano. O preço do plano, confira no site oficial.
+
+- **🧠 IA:** O Claude Code ou o Codex cria a primeira versão e faz cada mudança. Cada pedido gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** As 8 perguntas, a escolha do lugar, as palavras do ofício, o relógio do teste e a conta dos agentes rodam no seu computador, sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para levar a sua ideia de jogo, página ou aplicativo à primeira versão que abre e funciona, com a ajuda de uma IA, mesmo sem saber programar. Para isso, você recebe:
